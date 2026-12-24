@@ -1,0 +1,27 @@
+# Web 框架
+fastapi
+uvicorn
+
+# 环境变量读取（从 .env 拿 API Key）
+python-dotenv
+
+# 智能体运行时（后续阶段用，先装上）
+langchain
+langgraph
+langchain-openai
+
+# 数据库
+sqlalchemy
+
+# 定时任务（后续阶段用）
+apscheduler
+
+# 网页采集（后续阶段用）
+playwright
+
+# 简历解析（后续阶段用）
+pdfplumber
+python-docx
+
+# 网络搜索（后续阶段用）
+duckduckgo-search

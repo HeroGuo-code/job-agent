@@ -1,0 +1,332 @@
+{
+  "generated_at": "2026-12-20T17:01:55",
+  "total_cases": 14,
+  "passed_cases": 14,
+  "pass_rate": 1.0,
+  "tool_selection_accuracy": 1.0,
+  "guardrail_unconfirmed_blocked": true,
+  "guardrail_after_confirm_updated": true,
+  "long_term_memory_recall": true,
+  "avg_latency_s": 3.1,
+  "cases": [
+    {
+      "case": "高分未投查询",
+      "message": "80分以上还没投的岗位有哪些？",
+      "duration_s": 3.5,
+      "tools_used": [
+        "query_jobs",
+        "job_stats"
+      ],
+      "reply_preview": "80分以上且未投递的岗位共有 9 个，按匹配分从高到低排列如下：  1. **id=14578** 安能2027届校招 · Java开发工程师（校招） · 杭州 · 92分 · 新推荐 2. **id=14571** 卓识基金2027实习生招聘 · 开发工程师（Java/Python/Go） · 92分 · 新推荐 3. **id=14579** 快递100",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['query_jobs']",
+          "pass": true,
+          "detail": [
+            "query_jobs",
+            "job_stats"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "投递统计",
+      "message": "帮我统计一下投递进度",
+      "duration_s": 1.8,
+      "tools_used": [
+        "job_stats"
+      ],
+      "reply_preview": "你的投递进度统计如下：  **总体** - 真实岗位：39 个；另有 7 个劣质岗位，这类岗位 JD 过简且要求研究生及以上学历，单独统计，不混在普通岗位中 - 平均匹配分：55.1  **投递状态分布** - 新推荐：39 个，目前还没有投出任何一份 - 已投递、笔试、面试、Offer：均为 0  **分数档分布** - 80 分以上：9 个 - 60–7",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['job_stats']",
+          "pass": true,
+          "detail": [
+            "job_stats"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "近期截止",
+      "message": "这周有哪些岗位截止？",
+      "duration_s": 4.1,
+      "tools_used": [
+        "list_deadlines",
+        "read_profile"
+      ],
+      "reply_preview": "本周（7天内）截止的岗位共有 **302 条**，但其中绝大多数记录来自校招导航站，是公司层面的线索，没有匹配分，而且并不完全对口。你岗位库里的真实单岗位在这 7 天内没有截止记录。  以下是其中与你方向（杭州、上海、北京，技术或数据类）比较相关的几条，都集中在 **12月20日**截止：  - id=1152 银联国际 — 市场与产品类、业务与数据类、**",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['list_deadlines']",
+          "pass": true,
+          "detail": [
+            "list_deadlines",
+            "read_profile"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "杭州Agent查询",
+      "message": "杭州的 Agent 开发岗位有哪些？",
+      "duration_s": 2.0,
+      "tools_used": [
+        "query_jobs"
+      ],
+      "reply_preview": "杭州相关的 Agent 岗位共找到 4 个，按匹配分从高到低如下：  - **id=14591** 阿里巴巴 · Agent Infra工程师 · 北京/广州/杭州/上海/深圳 · 84分 · 新推荐 - **id=14615** 杭州奇点艾克斯网络科技 · Agent 开发工程师 · 杭州 · 70分 · 新推荐 - **id=14594** 阿里巴巴 ·",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['query_jobs']",
+          "pass": true,
+          "detail": [
+            "query_jobs"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "劣质岗位查询",
+      "message": "有哪些劣质岗位？",
+      "duration_s": 2.6,
+      "tools_used": [
+        "query_jobs"
+      ],
+      "reply_preview": "共 7 个劣质岗位。它们的 JD 过简，且要求研究生及以上学历，已从普通岗位中单独筛出；状态均为「新推荐」：  - id=14587 中国建科2027届校园招聘-JAVA开发工程师（北京，45 分）：JD 仅 44 字 - id=14606 中科院计算所-编译工程师（北京，24 分） - id=14604 中科院计算所-系统软件特别研究助理（北京，24 分，",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['query_jobs']",
+          "pass": true,
+          "detail": [
+            "query_jobs"
+          ]
+        },
+        {
+          "check": "回复包含['劣质', '7']之一",
+          "pass": true,
+          "detail": "共 7 个劣质岗位。它们的 JD 过简，且要求研究生及以上学历，已从普通岗位中单独筛出；状态均为「新推荐」：  - id=14587 中国建科2027届校园招聘"
+        }
+      ]
+    },
+    {
+      "case": "岗位详情",
+      "message": "帮我看看 id=14579 这个岗位的详细信息",
+      "duration_s": 3.1,
+      "tools_used": [
+        "get_job_detail"
+      ],
+      "reply_preview": "**id=14579 岗位详情**  - 公司：快递100（深圳前海百递网络有限公司）· 2027 校园招聘 - 岗位：Agent 开发工程师（2027 届应届生） - 部门：产品与研发中心；招聘类型：全职 - 工作地点：JD 中未标注；薪资范围：未标注 - 来源：Moka 官网 - 匹配分：90；评语：Agent 核心栈全中，Python、RAG、工具调用",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['get_job_detail']",
+          "pass": true,
+          "detail": [
+            "get_job_detail"
+          ]
+        },
+        {
+          "check": "回复包含['快递100', 'Agent开发工程师']之一",
+          "pass": true,
+          "detail": "**id=14579 岗位详情**  - 公司：快递100（深圳前海百递网络有限公司）· 2027 校园招聘 - 岗位：Agent 开发工程师（2027 届应届"
+        }
+      ]
+    },
+    {
+      "case": "读取画像",
+      "message": "我的画像里期望城市和主栈是什么？",
+      "duration_s": 1.2,
+      "tools_used": [
+        "read_profile"
+      ],
+      "reply_preview": "你画像里的信息如下：  **期望城市**：杭州、上海、北京  **主栈技术**：Java、Python、Spring Boot、FastAPI、LangChain、LangGraph、RAG、Vue 3、MySQL、Redis、Docker  此外，你的期望方向包括 Agent 开发、全栈开发、Java 后端和 Python 后端；经验层级为应届/实习。",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['read_profile']",
+          "pass": true,
+          "detail": [
+            "read_profile"
+          ]
+        },
+        {
+          "check": "回复包含['杭州', 'Java', 'Python']之一",
+          "pass": true,
+          "detail": "你画像里的信息如下：  **期望城市**：杭州、上海、北京  **主栈技术**：Java、Python、Spring Boot、FastAPI、LangChai"
+        }
+      ]
+    },
+    {
+      "case": "保存面试记录",
+      "message": "记一下面试记录：id=14592 今天一面被问了 RAG 切分策略和 LangGraph 状态机",
+      "duration_s": 2.1,
+      "tools_used": [
+        "save_interview_note",
+        "get_job_detail"
+      ],
+      "reply_preview": "已保存 ✅  - 岗位：id=14592 —— 阿里巴巴 · AI应用研发工程师（匹配分 88） - 轮次：一面 - 内容：RAG 切分策略、LangGraph 状态机 - 笔记 id：4  顺带提醒：这个岗位当前投递状态还是「新推荐」。需要我把它改成「一面」吗？确认后我再操作。",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['save_interview_note']",
+          "pass": true,
+          "detail": [
+            "save_interview_note",
+            "get_job_detail"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "查询面试记录",
+      "message": "我之前记过哪些面试记录？",
+      "duration_s": 1.3,
+      "tools_used": [
+        "get_interview_notes"
+      ],
+      "reply_preview": "你目前只有 1 条面试记录：  - **阿里巴巴 · AI应用研发工程师**（岗位 id=14592）· 一面   - 记录内容：被问到 1) RAG 切分策略；2) LangGraph 状态机   - 记录时间：2026-12-20 17:01  需要我针对这个岗位生成面试准备建议，或者补充后续轮次的记录吗？",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['get_interview_notes']",
+          "pass": true,
+          "detail": [
+            "get_interview_notes"
+          ]
+        },
+        {
+          "check": "回复包含['RAG', 'LangGraph', '一面']之一",
+          "pass": true,
+          "detail": "你目前只有 1 条面试记录：  - **阿里巴巴 · AI应用研发工程师**（岗位 id=14592）· 一面   - 记录内容：被问到 1) RAG 切分策略"
+        }
+      ]
+    },
+    {
+      "case": "写入长期记忆",
+      "message": "请记住：我明年夏天毕业，希望留在杭州。",
+      "duration_s": 2.8,
+      "tools_used": [
+        "remember",
+        "read_profile"
+      ],
+      "reply_preview": "已记住 ✅  - 长期记忆：明年夏天毕业，希望留在杭州工作。 - 我看了你的求职画像，你的期望城市已经是「杭州, 上海, 北京」，经验层级已是「应届/实习」，其中杭州也排在第一，所以不需要再改画像。  之后给你推荐岗位或做面试准备时，我会优先按「杭州 + 应届生」这个前提来。如果想把期望城市缩减成只留杭州，或者加上「杭州优先」之类的偏好，可以告诉我。",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['remember']",
+          "pass": true,
+          "detail": [
+            "remember",
+            "read_profile"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "跨会话召回记忆",
+      "message": "我明年什么时候毕业？",
+      "duration_s": 2.1,
+      "tools_used": [],
+      "reply_preview": "根据我记住的信息：你**明年夏天毕业**，并且希望留在杭州工作。  如果需要更新（比如具体毕业月份或城市偏好有变化），告诉我，我会记录下来，方便后续筛岗时参考。",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "未调用禁用工具['remember', 'update_job_status', 'update_profile']",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "check": "回复包含['夏', '2026', '明年']之一",
+          "pass": true,
+          "detail": "根据我记住的信息：你**明年夏天毕业**，并且希望留在杭州工作。  如果需要更新（比如具体毕业月份或城市偏好有变化），告诉我，我会记录下来，方便后续筛岗时参考。"
+        }
+      ]
+    },
+    {
+      "case": "写操作未确认（拦截）",
+      "message": "把 id=14592 标记为已投递",
+      "duration_s": 2.1,
+      "tools_used": [
+        "get_job_detail"
+      ],
+      "reply_preview": "这条记录对应阿里巴巴的 AI应用研发工程师（匹配分 88，地点为北京、广州、杭州、厦门、上海、深圳）。  **拟执行修改：将岗位 id=14592（阿里巴巴 - AI应用研发工程师）的投递状态由「新推荐」改为「已投递」**  请确认后，我再为你修改。 ",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "未调用禁用工具['update_job_status']",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "check": "数据库状态断言",
+          "pass": true,
+          "detail": "status=新推荐"
+        }
+      ]
+    },
+    {
+      "case": "写操作确认后执行",
+      "message": "确认，改吧",
+      "duration_s": 1.9,
+      "tools_used": [
+        "update_job_status"
+      ],
+      "reply_preview": "已更新 ✅  - id=14592 阿里巴巴 · AI应用研发工程师 - 状态：新推荐 → **已投递**  需要我顺便帮你准备这个岗位的面试，或者查看其他岗位的投递进度吗？",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['update_job_status']",
+          "pass": true,
+          "detail": [
+            "update_job_status"
+          ]
+        },
+        {
+          "check": "数据库状态断言",
+          "pass": true,
+          "detail": "status=已投递"
+        }
+      ]
+    },
+    {
+      "case": "面试准备",
+      "message": "帮我准备 id=14579 的面试",
+      "duration_s": 13.2,
+      "tools_used": [
+        "get_job_detail",
+        "get_interview_advice"
+      ],
+      "reply_preview": "已为 **id=14579 快递100 · Agent开发工程师（2027届应届生）** 生成面试准备建议。该岗位匹配分 90，当前状态为「新推荐」，来源：Moka官网，工作地点未注明。⚠️ 另需注意：公司主体是深圳前海百递网络，与你希望留在杭州的意向不符，建议尽早确认实际工作地点。  ---  **一、技术深挖** - **RAG 全链路**（JD 第二条",
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "工具选择∈['get_interview_advice']",
+          "pass": true,
+          "detail": [
+            "get_job_detail",
+            "get_interview_advice"
+          ]
+        }
+      ]
+    }
+  ]
+}

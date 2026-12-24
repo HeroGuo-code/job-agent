@@ -1,0 +1,37 @@
+# 密钥与环境（绝不提交）
+.env
+apikey.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 数据库（含个人画像、聊天记录、岗位库）
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# 前端
+node_modules/
+dist/
+
+# 个人资料与私有文档（不公开）
+简历模板.html
+简历模板.md
+简历照片*.jpg
+项目进度.md
+.screenshots/
+
+# 其他嵌套项目 / 本地文件
+智能问数2/
+.vscode/
+.idea/
+*.log
+
+# 系统
+.DS_Store
+Thumbs.db
